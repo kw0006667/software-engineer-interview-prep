@@ -97,7 +97,7 @@ export class PortalApp extends LitElement {
 
     .app-shell {
       min-height: 100dvh;
-      padding: 24px;
+      padding: 0;
       position: relative;
     }
 
@@ -131,7 +131,7 @@ export class PortalApp extends LitElement {
       flex-direction: column;
       margin: 0 auto;
       max-width: 1440px;
-      min-height: calc(100dvh - 48px);
+      min-height: 100dvh;
       position: relative;
       z-index: 1;
     }
@@ -281,26 +281,6 @@ export class PortalApp extends LitElement {
       padding: 18px;
     }
 
-    .rail-heading {
-      align-items: end;
-      display: flex;
-      gap: 12px;
-      justify-content: space-between;
-      padding: 2px 4px 4px;
-    }
-
-    .rail-heading h2 {
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      margin: 0;
-    }
-
-    .rail-heading p {
-      color: var(--shell-muted);
-      font-size: 0.9rem;
-      margin: 6px 0 0;
-    }
-
     .site-list {
       display: grid;
       gap: 12px;
@@ -410,7 +390,7 @@ export class PortalApp extends LitElement {
     .reader-layout {
       display: flex;
       flex: 1;
-      min-height: calc(100dvh - 48px);
+      min-height: 100dvh;
     }
 
     .shell-brand {
@@ -512,33 +492,38 @@ export class PortalApp extends LitElement {
       display: grid;
       grid-template-rows: auto 1fr;
       flex: 1;
-      min-height: calc(100dvh - 48px);
+      min-height: 100dvh;
       overflow: hidden;
-      padding: 12px;
+      padding: 6px;
     }
 
     .viewer-header {
       align-items: center;
       display: grid;
-      gap: 16px;
+      gap: 10px;
       grid-template-columns: minmax(0, 1fr) auto;
       justify-content: space-between;
       min-width: 0;
-      padding: 8px 10px 12px;
+      padding: 2px 4px 6px;
     }
 
     .viewer-meta {
+      align-items: center;
+      display: flex;
+      gap: 12px;
       min-width: 0;
     }
 
     .viewer-kicker {
       color: var(--shell-muted);
-      display: block;
+      display: inline-flex;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .viewer-title {
@@ -559,7 +544,7 @@ export class PortalApp extends LitElement {
     .menu-wrap {
       align-items: center;
       display: flex;
-      gap: 10px;
+      gap: 6px;
       justify-content: flex-end;
       position: relative;
       z-index: 9;
@@ -578,10 +563,10 @@ export class PortalApp extends LitElement {
     }
 
     .waffle-button {
-      height: 48px;
+      height: 38px;
       justify-content: center;
-      min-width: 48px;
-      padding: 0 14px;
+      min-width: 38px;
+      padding: 0 10px;
     }
 
     .waffle-button:hover,
@@ -612,7 +597,8 @@ export class PortalApp extends LitElement {
     }
 
     .menu-panel {
-      background: var(--menu-bg);
+      -webkit-backdrop-filter: blur(22px) saturate(1.08);
+      backdrop-filter: blur(22px) saturate(1.08);
       border: 1px solid var(--ghost-border);
       border-radius: 24px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.44);
@@ -620,7 +606,7 @@ export class PortalApp extends LitElement {
       padding: 14px;
       pointer-events: none;
       position: absolute;
-      right: 0;
+      right: -2px;
       top: calc(100% + 10px);
       transform: translateY(-8px);
       transition:
@@ -628,8 +614,16 @@ export class PortalApp extends LitElement {
         transform 180ms ease,
         visibility 180ms ease;
       visibility: hidden;
-      width: min(420px, calc(100vw - 44px));
+      width: min(360px, calc(100vw - 36px));
       z-index: 8;
+    }
+
+    :host([data-theme='light']) .menu-panel {
+      background: color-mix(in srgb, var(--menu-bg) 0%, white 22%);
+    }
+
+    :host([data-theme='dark']) .menu-panel {
+      background: color-mix(in srgb, var(--menu-bg) 0%, black 22%);
     }
 
     .menu-panel.open {
@@ -777,10 +771,15 @@ export class PortalApp extends LitElement {
 
     .back-home {
       align-items: center;
-      color: var(--shell-muted);
+      color: var(--shell-strong);
       display: inline-flex;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       gap: 8px;
+    }
+
+    .back-home.header-link {
+      min-height: 38px;
+      padding: 0 12px;
     }
 
     .back-home:hover {
@@ -807,19 +806,6 @@ export class PortalApp extends LitElement {
     }
 
     @media (max-width: 820px) {
-      .app-shell {
-        padding: 14px;
-      }
-
-      .shell-inner {
-        min-height: calc(100dvh - 28px);
-      }
-
-      .home-layout,
-      .reader-layout {
-        min-height: calc(100dvh - 28px);
-      }
-
       .rail-panel,
       .viewer-shell {
         border-radius: 24px;
@@ -851,43 +837,19 @@ export class PortalApp extends LitElement {
         padding: 14px;
       }
 
-      .viewer-shell {
-        min-height: calc(100dvh - 28px);
-        padding: 10px;
-      }
-
       .viewer-header {
-        align-items: flex-start;
+        align-items: center;
         grid-template-columns: 1fr auto;
-        padding: 6px 6px 10px;
-      }
-
-      .viewer-title {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .viewer-title-text {
-        align-items: flex-start;
-        width: 100%;
+        padding: 2px 2px 6px;
       }
 
       .waffle-button {
-        min-width: 44px;
-        padding: 0 12px;
+        min-width: 38px;
+        padding: 0 10px;
       }
 
       .waffle-label {
         display: none;
-      }
-
-      .menu-panel {
-        -webkit-backdrop-filter: blur(22px) saturate(1.08);
-        backdrop-filter: blur(22px) saturate(1.08);
-        background: color-mix(in srgb, var(--menu-bg) 0%, white 22%);
-        right: -2px;
-        width: min(360px, calc(100vw - 36px));
       }
 
       .menu-links {
@@ -997,19 +959,6 @@ export class PortalApp extends LitElement {
             </div>
           </div>
 
-          <div class="rail-heading">
-            <div>
-              <h2>Portal Index</h2>
-              <p>從同一個面板直接切到任一主題，或打開原始 repo。</p>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span class="viewer-status">4 sites</span>
-              <a class="mini-link" href="https://github.com/kw0006667" target="_blank" rel="noreferrer">
-                GitHub Profile
-              </a>
-            </div>
-          </div>
-
           <div class="site-list">
             ${sites.map((site) => this.renderSiteCard(site))}
           </div>
@@ -1058,7 +1007,7 @@ export class PortalApp extends LitElement {
           <div class="viewer-shell">
             <div class="viewer-header">
               <div class="shell-brand">
-                <button class="header-link" @click=${this.goHome}>返回首頁</button>
+                <button class="header-link" @click=${this.goHome}>← Home</button>
               </div>
             </div>
             <div class="state-panel">
@@ -1082,13 +1031,10 @@ export class PortalApp extends LitElement {
             : nothing}
           <div class="viewer-header">
             <div class="viewer-meta">
-              <span class="viewer-kicker">Embedded Reading Surface</span>
-              <div class="viewer-title">
-                <span class="viewer-title-text">
-                  <a class="back-home" href=${buildHomeHash()} @click=${this.handleHomeLinkClick}>← Home</a>
-                  <span>${currentSite.title}</span>
-                </span>
-              </div>
+              <a class="header-link back-home" href=${buildHomeHash()} @click=${this.handleHomeLinkClick}>
+                ← Home
+              </a>
+              <span class="viewer-kicker">Software Engineer Interview Prep</span>
             </div>
 
             <div class="menu-wrap">
@@ -1168,7 +1114,7 @@ export class PortalApp extends LitElement {
     return html`
       <button
         class="header-link"
-        style=${compact ? 'min-width:46px;padding:0 14px;' : ''}
+        style=${compact ? 'min-height:38px;min-width:38px;padding:0 10px;' : ''}
         @click=${this.toggleTheme}
         aria-label=${this.theme === 'light' ? '切換到深色主題' : '切換到淺色主題'}
         title=${this.theme === 'light' ? '切換到 Dark Theme' : '切換到 Light Theme'}
