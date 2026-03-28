@@ -1,0 +1,38 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  font-weight: 400;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-portal-theme='light'],
+html:not([data-portal-theme]) {
+  background:
+    radial-gradient(circle at top left, rgba(78, 118, 217, 0.12), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(13, 148, 136, 0.1), transparent 24%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+  color: #0f172a;
+  color-scheme: light;
+}
+
+html[data-portal-theme='dark'] {
+  background:
+    radial-gradient(circle at top left, rgba(78, 118, 217, 0.18), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(13, 148, 136, 0.16), transparent 24%),
+    linear-gradient(180deg, #080b11 0%, #0b1018 100%);
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
