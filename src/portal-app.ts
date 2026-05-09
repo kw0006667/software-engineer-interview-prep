@@ -25,6 +25,7 @@ export class PortalApp extends LitElement {
     :host {
       display: block;
       min-height: 100dvh;
+      width: 100%;
       --shell-radius: 28px;
       --header-height: 76px;
       --primary-bg: #0f172a;
@@ -99,6 +100,7 @@ export class PortalApp extends LitElement {
       min-height: 100dvh;
       padding: 0;
       position: relative;
+      width: 100%;
     }
 
     .app-shell::before,
@@ -129,10 +131,9 @@ export class PortalApp extends LitElement {
     .shell-inner {
       display: flex;
       flex-direction: column;
-      margin: 0 auto;
-      max-width: 1440px;
       min-height: 100dvh;
       position: relative;
+      width: 100%;
       z-index: 1;
     }
 
